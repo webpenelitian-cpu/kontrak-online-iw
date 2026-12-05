@@ -48,7 +48,7 @@ window.KONTRAK_ONLINE = {
   {
    "id": "4a764c75ae30470b19c9",
    "jenis": "js",
-   "sha256": "0d808a80447228b7f5a87f7fd8ac27f2855d55ed668228e43449e6a09a3e906e",
+   "sha256": "495ab79e8464b880950446e97c0f0ef2dacf7827d507fd52291517be4984ce16",
    "awal": false
   },
   {
