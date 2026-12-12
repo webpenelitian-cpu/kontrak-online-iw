@@ -1,26 +1,31 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-aplikasi="kontrak">
 <head>
 <meta charset="utf-8">
-<meta name="versi-aset" content="f9d4af796ba8">
+<meta name="versi-aset" content="a2de94c8f8c5">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: https://www.gstatic.com https://apis.google.com; style-src 'self' blob:; img-src 'self' data: blob:; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://kontrak-iw-online.firebaseapp.com; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Aplikasi Kontrak</title>
 <meta name="description" content="Aplikasi luring untuk menyusun dan menyimpan perjanjian kerja serta perjanjian sewa rumah, kamar kos, kendaraan, dan peralatan; data hanya tersimpan di komputer ini.">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="css/app.css?v=f9d4af796ba8">
-<link rel="stylesheet" href="css/online.css?v=f9d4af796ba8">
+<script src="vendor/desain/tema.js?v=a2de94c8f8c5" data-kunci="kontrak:tema"></script>
+<link rel="stylesheet" href="vendor/desain/desain.min.css?v=a2de94c8f8c5" media="screen">
+<link href="css/naskah.css?v=a2de94c8f8c5" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css?v=a2de94c8f8c5" media="screen">
+<link rel="stylesheet" href="css/online.css?v=a2de94c8f8c5" media="screen">
 </head>
 <body class="memuat online-terkunci">
-<section class="gerbang panel" id="gerbang" aria-live="polite"><h1>Aplikasi Kontrak</h1><p id="gerbangPesan" class="note">Memeriksa sesi…</p><div class="actions"><button class="primary" id="gerbangMasuk" type="button" hidden>Masuk dengan Google</button><button id="gerbangKeluar" type="button" hidden>Keluar</button></div></section>
-<header class="top">
+<main class="gerbang panel" id="gerbang" aria-live="polite"><h1>Aplikasi Kontrak</h1><p id="gerbangPesan" class="note">Memeriksa sesi…</p><div class="actions"><button class="primary" id="gerbangMasuk" type="button" hidden>Masuk dengan Google</button><button id="gerbangKeluar" type="button" hidden>Keluar</button><button type="button" class="tombol ikon-saja" data-tema-tombol aria-pressed="false" aria-label="Tema gelap" title="Ganti tema (Alt+Shift+T)"><svg class="ikon" aria-hidden="true"><use href="#i-bulan"/></svg></button></div></main>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-matahari" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol><symbol id="i-bulan" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol></svg>
+<header class="top bilah">
   <div class="brand">
     <h1>Aplikasi Kontrak</h1>
     <p>Perjanjian kerja dan perjanjian sewa rumah, kamar kos, kendaraan, peralatan. Wajib masuk; data kontrak tersimpan hanya di peramban ini.</p>
     <p id="simpanInfo" class="muted" aria-live="polite"></p>
     <p id="onlineAkun" class="muted"></p>
   </div>
+  <div class="kepala-aksi">
   <nav class="tabs" role="tablist">
     <button role="tab" data-tab="buat" aria-selected="true">Buat kontrak</button>
     <button role="tab" data-tab="db">Database</button>
@@ -28,6 +33,8 @@
     <button role="tab" data-tab="sumber">Sumber &amp; dasar hukum</button>
     <button role="tab" data-tab="aman">Keamanan &amp; cadangan</button>
   </nav>
+  <button type="button" class="tombol ikon-saja" data-tema-tombol aria-pressed="false" aria-label="Tema gelap" title="Ganti tema (Alt+Shift+T)"><svg class="ikon" aria-hidden="true"><use href="#i-bulan"/></svg></button>
+  </div>
 </header>
 
 <main>
@@ -111,7 +118,7 @@
   </section>
 </main>
 
-<div id="kunci" class="kunci" hidden>
+<div id="kunci" class="gembok" hidden>
   <div class="panel pad">
     <h2>Data terkunci</h2>
     <p class="note" id="kunciPesan">Masukkan kata sandi untuk membuka database kontrak.</p>
@@ -122,13 +129,13 @@
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="js/util.js?v=f9d4af796ba8"></script>
-<script src="js/html.js?v=f9d4af796ba8"></script>
-<script src="js/templat-unggah.js?v=f9d4af796ba8"></script>
-<script src="js/render.js?v=f9d4af796ba8"></script>
-<script src="js/riwayat.js?v=f9d4af796ba8"></script>
-<script src="js/firebase-config.js?v=f9d4af796ba8"></script>
-<script src="js/konfigurasi-online.js?v=f9d4af796ba8"></script>
-<script type="module" src="js/online.js?v=f9d4af796ba8"></script>
+<script src="js/util.js?v=a2de94c8f8c5"></script>
+<script src="js/html.js?v=a2de94c8f8c5"></script>
+<script src="js/templat-unggah.js?v=a2de94c8f8c5"></script>
+<script src="js/render.js?v=a2de94c8f8c5"></script>
+<script src="js/riwayat.js?v=a2de94c8f8c5"></script>
+<script src="js/firebase-config.js?v=a2de94c8f8c5"></script>
+<script src="js/konfigurasi-online.js?v=a2de94c8f8c5"></script>
+<script type="module" src="js/online.js?v=a2de94c8f8c5"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
-/* Gerbang versi online: kepala & isi aplikasi disembunyikan sampai login + konten terverifikasi termuat. */
-body.online-terkunci > header.top, body.online-terkunci > main { display: none }
-.gerbang { max-width: 44rem; margin: 8vh auto; padding: 0 var(--s4); display: grid; gap: var(--s4) }
-.gerbang h1 { margin: 0 }
-.gerbang .admin-online { padding: var(--s4) var(--s5); display: grid; gap: var(--s3) }
-#onlineAkun { display: flex; gap: var(--s2); align-items: center; flex-wrap: wrap }
+/* Gerbang versi online: kepala & isi aplikasi disembunyikan sampai login + konten terverifikasi termuat. Hanya token paket desain. */
+body.online-terkunci > header.top, body.online-terkunci > main:not(.gerbang) { display: none }
+.gerbang { width: min(100% - 2 * var(--tepi), 44rem); margin: 8vh auto; padding: var(--s-24); display: grid; gap: var(--s-16) }
+.gerbang h1 { margin: 0; font-size: var(--t-28) }
+.gerbang .admin-online { padding: var(--s-16) var(--s-24); display: grid; gap: var(--s-12) }
+#onlineAkun { display: flex; gap: var(--s-8); align-items: center; flex-wrap: wrap }

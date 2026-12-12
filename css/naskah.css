@@ -1,0 +1,53 @@
+/* Naskah kontrak dan cetak Aplikasi Kontrak (dipisah dari app.css saat penerapan sistem desain "Lapis Tenang"; P-0172 G4).
+   Dimuat untuk layar DAN cetak, tanpa token paket desain (paket hanya untuk layar). Aturan lembar (.sheet*), blok @media print, dan
+   lembar mendatar disalin apa adanya dari versi sebelumnya; satu-satunya selisih: warna sorotan lembar kini token, dan kelas
+   penutup kunci bernama .gembok (nama .kunci dipakai paket desain). Gaya antarmuka layar ada di app.css.
+   Sidik jari berkas ini dikunci oleh tests/uji-desain.js. */
+:root,[data-tema="terang"]{--w-kertas:#FFFFFF;--w-tinta:#141A22;--w-naskah-adj:#E1EEFF;--w-naskah-adj-garis:#3D7BD1;--w-naskah-ph:#FFF1B8;--paper:var(--w-kertas);--paper-ink:var(--w-tinta);--paper-line:#9AA5B1;--naskah-adj:var(--w-naskah-adj);--naskah-adj-garis:var(--w-naskah-adj-garis);--naskah-ph:var(--w-naskah-ph)}
+[data-tema="gelap"]{--w-kertas:#F4F6F8;--w-tinta:#141A22;--w-naskah-adj:#E1EEFF;--w-naskah-adj-garis:#3D7BD1;--w-naskah-ph:#FFF1B8;}
+@media (prefers-color-scheme: dark){:root:not([data-tema="terang"]){--w-kertas:#F4F6F8;--w-tinta:#141A22;--w-naskah-adj:#E1EEFF;--w-naskah-adj-garis:#3D7BD1;--w-naskah-ph:#FFF1B8}}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0}
+/* dasar tata letak yang ikut terpakai saat cetak (di layar digantikan app.css) */
+@media print{
+  body{font:15px/1.5 "Segoe UI",system-ui,Roboto,sans-serif}
+  .layout{display:grid;grid-template-columns:minmax(320px,430px) minmax(0,1fr);gap:20px;max-width:1600px;margin:0 auto}
+  .side{display:grid;gap:16px;align-content:start;min-width:0}
+  svg.sprite{display:none}
+}
+/* lembar naskah */
+.sheetwrap{overflow-x:auto;padding:20px;border-radius:10px}
+.sheet{background:var(--paper);color:var(--paper-ink);max-width:800px;margin:0 auto;padding:52px 60px;box-shadow:0 10px 30px -18px rgba(0,0,0,.45);font:14.5px/1.55 Arial,Helvetica,sans-serif}
+@media (max-width:600px){.sheet{padding:24px 16px}}
+.sheet p{margin:0 0 6px}
+.sheet .j{text-align:justify}
+.sheet .c{text-align:center;white-space:pre-line}
+.sheet .hc{text-align:center;font-weight:700;margin:12px 0 2px}
+.sheet h3{font-size:1em;margin:12px 0 4px}
+.sheet .li{display:grid;grid-template-columns:2.2em 1fr;margin:0 0 4px;text-align:justify}
+.sheet .li.l2{margin-left:2.2em}
+.sheet table{border-collapse:collapse;margin:4px 0 10px}
+.sheet table.kv{margin-left:2.2em}.sheet table.kv.n{margin-left:0}.sheet table.kv.n td:first-child{width:2.2em}.sheet table.kv td{padding:1px 6px 1px 0;vertical-align:top}
+.sheet table.grid{width:100%;font-size:.92em}
+.sheet table.grid td,.sheet table.grid th{border:1px solid var(--paper-line);padding:4px 6px;vertical-align:top;text-align:left}
+.sheet table.sign{width:100%;margin-top:14px}.sheet table.sign td{text-align:center;vertical-align:top;width:50%}
+.sheet table.sign .gap{height:70px}
+.sheet table.paraf{margin:22px 0 0 auto;font:12px "Times New Roman",serif}
+.sheet table.paraf th,.sheet table.paraf td{border:1px solid var(--paper-line);padding:3px 10px;text-align:center;font-weight:400;min-width:90px}
+.sheet table.paraf td{height:34px}
+.sheet .adj{background:var(--naskah-adj);box-shadow:inset 3px 0 0 var(--naskah-adj-garis);padding-left:4px}
+.sheet .ph{background:var(--naskah-ph);padding:0 2px;border-radius:2px}
+.sheet hr.pb{border:0;border-top:1px dashed var(--paper-line);margin:24px 0}
+@media print{
+  header.top,.form,.bar,.checkspanel,.toast,.gembok,#tab-db,#tab-profil,#tab-sumber,#tab-aman{display:none!important}
+  body{background:#fff}main{padding:0}.layout{display:block}.sheetwrap{padding:0;background:#fff}
+  .sheet{box-shadow:none;max-width:none;padding:0;color:#000;font-size:12pt}
+  .sheet .adj{background:none;box-shadow:none;padding-left:0}.sheet .ph{background:none}
+  .sheet table.paraf{break-inside:avoid}
+  @page{size:A4;margin:2cm 2.3cm 2.5cm 2.9cm}
+}
+@media print and (max-width:760px){main{padding:12px}.sheetwrap{padding:12px}}
+/* lembar mendatar (analisa komparasi vendor): di luar blok naskah/cetak yang dikunci, berlaku hanya untuk .sheet.lanskap */
+.sheet.lanskap{max-width:1120px}.sheet.lanskap table.grid{font-size:.82em}.sheet.lanskap table.grid td,.sheet.lanskap table.grid th{padding:3px 4px}
+@media print{body:has(.sheet.lanskap){page:lanskap}.sheet.lanskap{font-size:9pt}@page lanskap{size:A4 landscape;margin:1.5cm}} /* seluruh dokumen ikut halaman mendatar: tanpa halaman kosong tegak di akhir */
