@@ -1,0 +1,11 @@
+{
+  "aplikasi": "kontrak",
+  "versi_sumber": "1.3.0",
+  "sumber": "desain.min.css",
+  "sumber_sha256": "39f4ce930b886fa976185459a5e20a2068e1d7737a78b398df112fab85827138",
+  "berkas": {
+    "desain.min.css": "8139304dbe57562b06eb784176255944a25d4b2339b7d4574b5d35466cca8708"
+  },
+  "id_dibuang": 16,
+  "cara": "python -I desain\\alat\\buat_versi.py --salin <folder> --hanya kontrak (paket desain Lapis Tenang; tanpa nama aplikasi lain)"
+}
