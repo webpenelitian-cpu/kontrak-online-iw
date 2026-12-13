@@ -12,6 +12,8 @@ const K = window.KONTRAK_ONLINE; // { firebase, konten: [{id, jenis, sha256, awa
 const app = initializeApp(window.KONTRAK_FIREBASE), auth = getAuth(app), db = getFirestore(app);
 const $ = s => document.querySelector(s);
 const el = (tag, sifat = {}, ...anak) => { const e = document.createElement(tag); Object.assign(e, sifat); e.append(...anak); return e; };
+/* terkunci: gerbang tampil, <main> aplikasi disembunyikan (atribut hidden, bukan hanya CSS) agar tepat satu landmark main yang terlihat */
+const kunci = t => { document.body.classList.toggle('online-terkunci', t); $('#gerbang').hidden = !t; const m = document.querySelector('body > main:not(.gerbang)'); if (m) m.hidden = t; };
 const gerbang = $('#gerbang'), pesan = t => { $('#gerbangPesan').textContent = t; };
 
 const hex = buf => [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -122,10 +124,9 @@ async function setelahMasuk(user) {
     if (admin) panelAdmin(user, kurang);
     return;
   }
-  document.body.classList.remove('online-terkunci');
-  gerbang.hidden = true;
+  kunci(false);
   if (admin) { // pintasan admin tetap tersedia lewat tombol kecil di kepala halaman
-    $('#onlineAkun').append(el('button', { type: 'button', className: 'small', textContent: 'Admin', onclick: () => { gerbang.hidden = false; document.body.classList.add('online-terkunci'); if (!$('.admin-online')) panelAdmin(user, 0); } }));
+    $('#onlineAkun').append(el('button', { type: 'button', className: 'small', textContent: 'Admin', onclick: () => { kunci(true); if (!$('.admin-online')) panelAdmin(user, 0); } }));
   }
 }
 $('#gerbangMasuk').onclick = async () => {
